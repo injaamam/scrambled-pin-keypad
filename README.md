@@ -1,6 +1,7 @@
 # Scrambled PIN Keypad
 
 A PIN keypad that puts its numbers in a new random order every time it opens.
+This makes it harder for someone to guess your PIN by watching your finger or looking at finger marks on the screen.
 
 ## Try it
 
@@ -10,24 +11,30 @@ npm run demo         # demo page, at http://localhost:8080
 npm test             # tests
 npm run typecheck    # check types
 npm run build        # library → dist/
-npm run build:demo   # makes demo/ ready to upload to any static host
+npm run build:demo   # makes demo
 ```
 
-## Use it
+## Web integration
 
-`createWebKeypad` is in `src/web-keypad.ts`.
+Run `npm run build`, then copy the `dist/` folder into your project.
 
-```ts
-const keypad = createWebKeypad(document.querySelector("#keypad")!, {
-  length: 4,
-  extraSafe: false, // true = "Shuffle every tap" starts switched on
-  onChange: (count) => drawDots(count),
-  onComplete: (pin) => checkPin(pin),
-});
+```html
+<div id="keypad"></div>
 
-keypad.open(); // show it, empty and shuffled (call again to retry)
-keypad.close(); // hide it and forget typed digits
-keypad.destroy(); // remove it from the page
+<script type="module">
+  import { createWebKeypad } from "./dist/web-keypad.js";
+
+  const keypad = createWebKeypad(document.querySelector("#keypad"), {
+    length: 4,
+    extraSafe: false, // true = "Shuffle every tap" starts switched on
+    onChange: (count) => console.log(count, "digits typed"),
+    onComplete: (pin) => console.log("PIN entered"), // check the pin here
+  });
+
+  keypad.open(); // show it, empty and shuffled (call again to retry)
+  // keypad.close();   hide it and forget typed digits
+  // keypad.destroy(); remove it from the page
+</script>
 ```
 
 ## Folder structure
