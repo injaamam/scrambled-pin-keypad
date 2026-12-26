@@ -42,7 +42,7 @@ p {
   border: 2px solid var(--border);
   border-radius: 14px;
   background: var(--box);
-  cursor: pointer;
+  cursor: text;
 }
 
 #pin-box[aria-expanded="true"] {
@@ -55,6 +55,7 @@ p {
 }
 
 .dot {
+  position: relative;
   box-sizing: border-box;
   width: 16px;
   height: 16px;
@@ -65,6 +66,46 @@ p {
 .dot.filled {
   border-color: var(--accent);
   background: var(--accent);
+}
+
+.hint {
+  position: relative;
+  color: var(--muted);
+  /* Same height as the dots, so the box doesn't change size. */
+  font: 1.05rem/16px system-ui, sans-serif;
+}
+
+/* Closed: show the hint. Open: show the dots. */
+#pin-box[aria-expanded="false"] .dot,
+#pin-box[aria-expanded="true"] .hint {
+  display: none;
+}
+
+#pin-box:hover {
+  border-color: var(--accent);
+}
+
+/* Blinking cursor: before the hint when closed, before the next empty dot when open. */
+.hint::before,
+#pin-box[aria-expanded="true"] .dot:first-child:not(.filled)::before,
+#pin-box[aria-expanded="true"] .dot.filled + .dot:not(.filled)::before {
+  content: "";
+  position: absolute;
+  top: calc(50% - 13px);
+  left: -13px;
+  width: 2px;
+  height: 26px;
+  background: var(--text);
+  animation: blink 1s step-end infinite;
+}
+
+@keyframes blink {
+  50% { opacity: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #pin-box .hint::before,
+  #pin-box .dot::before { animation: none !important; }
 }
 
 #status {
