@@ -20,7 +20,7 @@ npm run build:demo   # makes demo/ ready to upload to any static host
 ```ts
 const keypad = createWebKeypad(document.querySelector("#keypad")!, {
   length: 4,
-  extraSafe: false, // true = shuffle after every key press
+  extraSafe: false, // true = "Shuffle every tap" starts switched on
   onChange: (count) => drawDots(count),
   onComplete: (pin) => checkPin(pin),
 });

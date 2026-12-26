@@ -102,6 +102,21 @@ describe("KeypadCore", () => {
     }
   });
 
+  it("can switch extra safe mode partway through without losing digits", () => {
+    const onComplete = vi.fn();
+    const core = new KeypadCore({ length: 3, onComplete });
+    pressDigit(core, 1);
+    core.extraSafe = true;
+    const before = core.layout;
+    pressDigit(core, 2);
+    expect(core.layout).not.toBe(before);
+    core.extraSafe = false;
+    const after = core.layout;
+    pressDigit(core, 3);
+    expect(core.layout).toBe(after);
+    expect(onComplete.mock.calls).toEqual([["123"]]);
+  });
+
   it("rejects bad lengths and positions", () => {
     expect(() => new KeypadCore({ length: 0 })).toThrow(RangeError);
     expect(() => new KeypadCore({ length: 1.5 })).toThrow(RangeError);

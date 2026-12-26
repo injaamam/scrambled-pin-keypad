@@ -30,7 +30,7 @@ export function shuffleDigits(randomInt: RandomInt = secureRandomInt): number[] 
 export interface KeypadCoreOptions {
   /** Number of digits in the PIN. Default 4. */
   length?: number;
-  /** "Extra safe" mode: shuffle after every key press, not just on open. */
+  /** Start in "extra safe" mode: shuffle after every key press, not just on open. */
   extraSafe?: boolean;
   /** Called with how many digits are entered, never the digits themselves. */
   onChange?: (enteredCount: number) => void;
@@ -42,6 +42,8 @@ export interface KeypadCoreOptions {
 
 export class KeypadCore {
   readonly length: number;
+  /** Can be switched at any time, even partway through a PIN. */
+  extraSafe: boolean;
   #layout: readonly number[];
   #pin = "";
   readonly #options: KeypadCoreOptions;
@@ -51,6 +53,7 @@ export class KeypadCore {
     if (!Number.isInteger(this.length) || this.length < 1) {
       throw new RangeError("PIN length must be a whole number of at least 1");
     }
+    this.extraSafe = options.extraSafe ?? false;
     this.#options = options;
     this.#layout = this.#shuffle();
   }
@@ -90,7 +93,7 @@ export class KeypadCore {
   }
 
   #afterPress(pin: string): void {
-    if (this.#options.extraSafe) this.#layout = this.#shuffle();
+    if (this.extraSafe) this.#layout = this.#shuffle();
     this.#setPin(pin);
   }
 
