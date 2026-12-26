@@ -17,7 +17,8 @@ body {
 
 main {
   box-sizing: border-box;
-  max-width: 348px;
+  /* Lines the content up with the keypad. */
+  max-width: 500px;
   margin: 0 auto;
   padding: 40px 24px;
 }

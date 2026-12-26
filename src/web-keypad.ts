@@ -20,11 +20,13 @@ const css = `
   bottom: 0;
   left: 0;
   box-sizing: border-box;
+  /* Full width on phones, a centered column on wider screens. */
+  max-width: 500px;
+  margin: 0 auto;
   display: grid;
   grid-template-columns: repeat(3, 1fr);
   gap: 8px;
-  /* Full-width panel, but the keys stay centered and at most 420px wide. */
-  padding: 10px max(8px, calc(50% - 210px));
+  padding: 10px 16px;
   padding-bottom: calc(10px + env(safe-area-inset-bottom, 0px));
   background: #38383b;
   box-shadow: 0 -1px 0 #505054, 0 -8px 24px rgb(0 0 0 / 0.35);
