@@ -1,11 +1,11 @@
 :root {
-  color-scheme: light;
-  --bg: #f6f8fb;
-  --text: #17202e;
-  --muted: #56627a;
-  --box: #ffffff;
-  --border: #c3ccda;
-  --accent: #2f6fed;
+  color-scheme: dark;
+  --bg: #2a2a2c;
+  --text: #f7f7f8;
+  --muted: #bcbcc1;
+  --box: #353538;
+  --border: #88888e;
+  --accent: #e4e4e7;
 }
 
 body {
@@ -70,6 +70,10 @@ p {
 #status {
   min-height: 3em;
   margin: 12px 0;
+}
+
+input {
+  accent-color: var(--accent);
 }
 
 label {

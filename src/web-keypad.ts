@@ -26,18 +26,24 @@ const css = `
   padding: 0;
   border: 0;
   border-radius: 14px;
-  background: #e9edf3;
-  color: #17202e;
+  background: #4a4a4d;
+  color: #f7f7f8;
   font: 600 1.6rem/1 system-ui, sans-serif;
   cursor: pointer;
   /* Stops quick taps from zooming the page on phones. */
   touch-action: manipulation;
   -webkit-tap-highlight-color: transparent;
 }
-.spk button.spk-action { font-size: 1rem; }
-.spk button:active { filter: brightness(0.88); }
+.spk button.spk-action {
+  background: transparent;
+  /* No background of its own, so use the page's text color to stay readable. */
+  color: inherit;
+  font-size: 1rem;
+}
+.spk button:active { filter: brightness(1.25); }
+.spk button.spk-action:active { opacity: 0.55; }
 .spk button:focus-visible {
-  outline: 3px solid #2f6fed;
+  outline: 3px solid #e4e4e7;
   outline-offset: 2px;
 }
 `;
