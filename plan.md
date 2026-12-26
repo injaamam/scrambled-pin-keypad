@@ -11,4 +11,4 @@ Our keypad puts the numbers in a new random order every time it opens, so finger
 - **The keypad:** shuffled numbers, plus delete and clear buttons. It shuffles once each time it opens, with an optional "extra safe" mode that shuffles after every key press.
 - **A demo page:** anyone can open a link and try it.
 
-We build it for the web first, in two parts: the **brain** (shuffles the numbers, tracks the PIN) and the **look** (the buttons). A mobile app version can reuse the brain later.
+We build it for the web first, in two parts: the **core logic** (shuffles the numbers, handles key presses) and the **UI** (the buttons people see and tap). A mobile app version can reuse the core logic later.
