@@ -1,0 +1,33 @@
+{
+  "name": "scrambled-pin-keypad",
+  "version": "0.1.0",
+  "description": "A PIN keypad that puts its numbers in a new random order every time it opens.",
+  "license": "MIT",
+  "type": "module",
+  "exports": {
+    ".": {
+      "types": "./dist/web-keypad.d.ts",
+      "default": "./dist/web-keypad.js"
+    },
+    "./core": {
+      "types": "./dist/core.d.ts",
+      "default": "./dist/core.js"
+    }
+  },
+  "files": [
+    "dist"
+  ],
+  "scripts": {
+    "demo": "npm run build:demo && http-server demo -c-1",
+    "test": "vitest run",
+    "typecheck": "tsc",
+    "build": "tsc -p tsconfig.build.json",
+    "build:demo": "tsc -p tsconfig.build.json --outDir demo/lib --declaration false",
+    "prepack": "npm run build"
+  },
+  "devDependencies": {
+    "http-server": "^14.1.1",
+    "typescript": "^7.1.2",
+    "vitest": "^5.1.2"
+  }
+}

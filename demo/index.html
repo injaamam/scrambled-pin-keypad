@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Scrambled PIN Keypad</title>
+    <link rel="icon" href="data:," />
+    <link rel="stylesheet" href="./style.css" />
+  </head>
+  <body>
+    <main>
+      <h1>Scrambled PIN Keypad</h1>
+      <p>
+        The numbers move every time the keypad opens, so where your finger goes
+        doesn't give away your PIN.
+      </p>
+
+      <button id="pin-box" type="button" aria-label="Enter PIN" aria-expanded="false">
+        <span class="dot"></span>
+        <span class="dot"></span>
+        <span class="dot"></span>
+        <span class="dot"></span>
+      </button>
+      <p id="status" role="status"></p>
+
+      <div id="keypad"></div>
+
+      <label>
+        <input id="extra-safe" type="checkbox" />
+        Extra safe: shuffle after every key press
+      </label>
+    </main>
+
+    <!-- ./lib is the built keypad: run "npm run build:demo" to create it. -->
+    <script type="module">
+      import { createWebKeypad } from "./lib/web-keypad.js";
+
+      const pinBox = document.querySelector("#pin-box");
+      const dots = pinBox.querySelectorAll(".dot");
+      const status = document.querySelector("#status");
+      const extraSafe = document.querySelector("#extra-safe");
+
+      const START_MESSAGE = "Tap the box and enter any 4 digits. Don't use your real PIN.";
+
+      let isOpen = false;
+      let keypad = buildKeypad();
+      status.textContent = START_MESSAGE;
+
+      function buildKeypad() {
+        return createWebKeypad(document.querySelector("#keypad"), {
+          length: dots.length,
+          extraSafe: extraSafe.checked,
+          onChange(count) {
+            dots.forEach((dot, i) => dot.classList.toggle("filled", i < count));
+            pinBox.setAttribute("aria-label", `Enter PIN, ${count} of ${dots.length} digits entered`);
+          },
+          onComplete() {
+            // A real app would send the PIN to its server here.
+            setOpen(false);
+            pinBox.focus();
+            status.textContent = "PIN entered. Tap the box again: the numbers will have moved.";
+          },
+        });
+      }
+
+      function setOpen(open) {
+        isOpen = open;
+        pinBox.setAttribute("aria-expanded", String(open));
+        if (open) keypad.open();
+        else keypad.close();
+      }
+
+      pinBox.addEventListener("click", () => {
+        setOpen(!isOpen);
+        status.textContent = START_MESSAGE;
+      });
+
+      extraSafe.addEventListener("change", () => {
+        keypad.destroy();
+        keypad = buildKeypad();
+        if (isOpen) keypad.open();
+      });
+    </script>
+  </body>
+</html>
